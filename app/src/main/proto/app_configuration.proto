@@ -1,0 +1,80 @@
+syntax = "proto3";
+
+package jwlauncher.persistence;
+
+option java_package = "com.github.sircharlo.jwlauncher.persistence";
+option java_multiple_files = true;
+
+enum ActionType {
+  ACTION_TYPE_UNSPECIFIED = 0;
+  ZOOM = 1;
+  JW_BROADCASTING = 2;
+  JW_STREAM = 3;
+}
+
+enum DayOfWeek {
+  DAY_OF_WEEK_UNSPECIFIED = 0;
+  MONDAY = 1;
+  TUESDAY = 2;
+  WEDNESDAY = 3;
+  THURSDAY = 4;
+  FRIDAY = 5;
+  SATURDAY = 6;
+  SUNDAY = 7;
+}
+
+enum AdvanceReminder {
+  ADVANCE_REMINDER_UNSPECIFIED = 0;
+  AT_MEETING_TIME = 1;
+  FIVE_MINUTES_BEFORE = 2;
+  TEN_MINUTES_BEFORE = 3;
+  FIFTEEN_MINUTES_BEFORE = 4;
+  THIRTY_MINUTES_BEFORE = 5;
+}
+
+message LocalTimeValue {
+  int32 hour = 1;
+  int32 minute = 2;
+  int32 second = 3;
+  int32 nanosecond = 4;
+}
+
+message LocalDateTimeValue {
+  int32 year = 1;
+  int32 month = 2;
+  int32 day = 3;
+  int32 hour = 4;
+  int32 minute = 5;
+  int32 second = 6;
+  int32 nanosecond = 7;
+}
+
+message SavedAction {
+  string stable_id = 1;
+  string label = 2;
+  ActionType action_type = 3;
+  string destination = 4;
+  int32 display_order = 5;
+  bool enabled = 6;
+}
+
+message WeeklySchedule {
+  string stable_id = 1;
+  string referenced_saved_action_id = 2;
+  DayOfWeek weekday = 3;
+  LocalTimeValue local_meeting_start_time = 4;
+  AdvanceReminder advance_reminder = 5;
+  bool enabled = 6;
+}
+
+message SubmittedReminderOccurrence {
+  string weekly_schedule_id = 1;
+  LocalDateTimeValue local_meeting_at = 2;
+}
+
+message AppConfiguration {
+  int32 schema_version = 1;
+  repeated SavedAction saved_actions = 2;
+  repeated WeeklySchedule weekly_schedules = 3;
+  repeated SubmittedReminderOccurrence submitted_reminder_occurrences = 4;
+}
